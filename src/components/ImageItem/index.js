@@ -1,15 +1,17 @@
+import './index.css'
+
 const ImageItem = props => {
   const {imageDetails, clickImage} = props
-  const {id, thumbnailUrl, category} = imageDetails
+  const {id, thumbnailUrl} = imageDetails
 
   const onClickImage = () => {
     clickImage(id)
   }
 
   return (
-    <li>
-      <button type="button" onClick={onClickImage}>
-        <img src={thumbnailUrl} alt="thumbnail" />
+    <li className="thumbnail-item">
+      <button type="button" onClick={onClickImage} className="btn">
+        <img src={thumbnailUrl} alt="thumbnail" className="thumbnail" />
       </button>
     </li>
   )

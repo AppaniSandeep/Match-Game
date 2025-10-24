@@ -1,14 +1,22 @@
+import './index.css'
+
 const MatchTabItem = props => {
-  const {tabDetails, clickTabItem} = props
+  const {tabDetails, clickTabItem, isActive} = props
   const {tabId, displayText} = tabDetails
 
   const onClickTabItem = () => {
     clickTabItem(tabId)
   }
 
+  const activeClassName = isActive ? 'active' : ''
+
   return (
-    <li>
-      <button type="button" onClick={onClickTabItem}>
+    <li className="tab-item">
+      <button
+        type="button"
+        onClick={onClickTabItem}
+        className={`tab-btn ${activeClassName}`}
+      >
         {displayText}
       </button>
     </li>

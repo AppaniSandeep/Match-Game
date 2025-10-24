@@ -4,6 +4,8 @@ import MatchTabItem from '../MatchTabItem'
 
 import ImageItem from '../ImageItem'
 
+import './index.css'
+
 const tabsList = [
   {tabId: 'FRUIT', displayText: 'Fruits'},
   {tabId: 'ANIMAL', displayText: 'Animals'},
@@ -292,20 +294,27 @@ class MatchGame extends Component {
   renderScoreCard = () => {
     const {score} = this.state
     return (
-      <div>
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/match-game-trophy.png"
-          alt="trophy"
-        />
-        <p>YOUR SCORE</p>
-        <p>{score}</p>
-        <button type="button" onClick={this.onResetGame}>
+      <div className="score-card-container">
+        <div className="score-content-card">
           <img
-            src="https://assets.ccbp.in/frontend/react-js/match-game-play-again-img.png"
-            alt="reset"
+            className="trophy-image"
+            src="https://assets.ccbp.in/frontend/react-js/match-game-trophy.png"
+            alt="trophy"
           />
-          PLAY AGAIN
-        </button>
+          <p className="your-score-tag">YOUR SCORE</p>
+          <p className="result-score">{score}</p>
+          <button
+            type="button"
+            onClick={this.onResetGame}
+            className="play-again-btn"
+          >
+            <img
+              src="https://assets.ccbp.in/frontend/react-js/match-game-play-again-img.png"
+              alt="reset"
+            />
+            PLAY AGAIN
+          </button>
+        </div>
       </div>
     )
   }
@@ -346,29 +355,32 @@ class MatchGame extends Component {
   }
 
   renderGame = () => {
+    const {activeTabId} = this.state
     const filteredThumbnails = this.getFilteredThumbnails()
 
     const filteredImage = this.getFilteredImage()
     return (
-      <div>
-        <div>
-          <img src={filteredImage.imageUrl} alt="match" />
+      <div className="game-bg-container">
+        <div className="image-card">
+          <img className="image" src={filteredImage.imageUrl} alt="match" />
         </div>
-        <div>
-          <ul>
+        <div className="tab-item-card">
+          <ul className="tab-item-list">
             {tabsList.map(each => (
               <MatchTabItem
                 tabDetails={each}
                 key={each.tabId}
                 clickTabItem={this.clickTabItem}
+                isActive={each.tabId === activeTabId}
               />
             ))}
           </ul>
         </div>
-        <div>
-          <ul>
+        <div className="thumbnails-container">
+          <ul className="thumbnails-list">
             {filteredThumbnails.map(eachImage => (
               <ImageItem
+                className="thumbnail-item"
                 key={eachImage.id}
                 imageDetails={eachImage}
                 clickImage={this.clickImage}
@@ -384,28 +396,35 @@ class MatchGame extends Component {
     const {score, time, gameStatus} = this.state
 
     return (
-      <div>
+      <div className="bg-container">
         <div className="header-container">
-          <div>
-            <ul className="nav-item">
-              <li>
+          <ul className="nav">
+            <li className="nav-item">
+              <img
+                className="website-logo"
+                src="https://assets.ccbp.in/frontend/react-js/match-game-website-logo.png"
+                alt="website logo"
+              />
+            </li>
+            <li className="nav-item-second">
+              <div className="score-card">
+                <p className="score">
+                  Score: <span className="span-score">{score}</span>
+                </p>
+              </div>
+              <div className="timer-card">
                 <img
-                  src="https://assets.ccbp.in/frontend/react-js/match-game-website-logo.png"
-                  alt="website logo"
-                />
-              </li>
-              <li>
-                <p>Score:</p>
-                <p>{score}</p>
-                <img
+                  className="timer-image"
                   src="https://assets.ccbp.in/frontend/react-js/match-game-timer-img.png"
                   alt="timer"
                 />
-                <p>{time} sec</p>
-              </li>
-            </ul>
+                <p className="time">{time} sec</p>
+              </div>
+            </li>
+          </ul>
+          <div className="game-status-container">
+            {gameStatus ? this.renderScoreCard() : this.renderGame()}
           </div>
-          <div>{gameStatus ? this.renderScoreCard() : this.renderGame()}</div>
         </div>
       </div>
     )
